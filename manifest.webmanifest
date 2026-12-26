@@ -1,0 +1,35 @@
+{
+ "name": "Boccaccio",
+ "short_name": "Boccaccio",
+ "description": "Il Decameron, da leggere e ripassare.",
+ "lang": "it",
+ "dir": "ltr",
+ "id": "/boccaccio/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#14463a",
+ "theme_color": "#14463a",
+ "categories": [
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icone/icona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icone/icona-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone/icona-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
