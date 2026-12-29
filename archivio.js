@@ -60,12 +60,22 @@ window.Archivio = { collega: f => { prendiS = f; riprendi(); }, progressi, stato
 
 /* Avvio */
 const avvia = async () => { document.body.classList.remove('chiuso'); $('ingresso').hidden = true; const x = await leggi('file', 'dati/app.js'), s = document.createElement('script'); s.src = URL.createObjectURL(new Blob([await x.blob.text()], { type: 'text/javascript' })); document.body.append(s); };
-async function esci() { if (sporco && navigator.onLine) await sincronizza(); (await bd)?.close(); await new Promise(s => { const r = indexedDB.deleteDatabase('boccaccio'); r.onsuccess = r.onerror = r.onblocked = s; }); try { localStorage.removeItem('boccaccio-stato'); } catch { /* memoria non disponibile */ } location.reload(); }
+async function esci() { if (sporco && navigator.onLine) await sincronizza(); (await bd)?.close(); await new Promise(s => { const r = indexedDB.deleteDatabase('boccaccio'); r.onsuccess = r.onerror = r.onblocked = s; }); try { localStorage.removeItem('boccaccio-stato'); sessionStorage.setItem('boccaccio-uscita', '1'); } catch { /* memoria non disponibile */ } location.reload(); }
 /* Un altro dispositivo si collega con un codice QR. La chiave viaggia dopo il cancelletto, che il browser non invia a nessun server. */
-const daLink = () => { const m = /^#apri=([\w-]+)$/.exec(location.hash); if (!m) return null; history.replaceState(null, '', location.pathname); try { const [k, r] = JSON.parse(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))); return { k: String(k), r: String(r) }; } catch { return null; } };
+const codice = () => btoa(JSON.stringify([chiave, repo])).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const daLink = () => { const m = /^#(apri|icona)=([\w-]+)$/.exec(location.hash); if (!m) return null; history.replaceState(null, '', location.pathname); try { const [k, r] = JSON.parse(atob(m[2].replace(/-/g, '+').replace(/_/g, '/'))); return { k: String(k), r: String(r), icona: m[1] === 'icona' }; } catch { return null; } };
+/* L'icona dell'app installata porta con sé il collegamento con la chiave. Se il browser svuota la memoria, all'apertura successiva l'app si riprende tutto da sola.
+   Finché la chiave manca non si dichiara nessuna scheda di installazione, così un'app già installata non perde la sua. */
+async function icona() {
+  try {
+    const B = new URL('./', location).href.split(/[?#]/)[0], m = await (await fetch('manifest.webmanifest')).json(), l = document.querySelector('link[rel=manifest]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'manifest' }));
+    m.id = new URL(m.id, B).href; m.scope = B; m.start_url = B + '#icona=' + codice(); for (const i of m.icons) i.src = new URL(i.src, B).href;
+    const v = l.href; l.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' })); if (v.startsWith('blob:')) URL.revokeObjectURL(v);
+  } catch (e) { console.warn(e); }
+}
 async function altro() {
   if (!window.qrcode) await new Promise((s, n) => { const e = document.createElement('script'); e.src = 'lib/qr.js'; e.onload = s; e.onerror = n; document.head.append(e); });
-  const q = qrcode(0, 'L'); q.addData(location.origin + location.pathname + '#apri=' + btoa(JSON.stringify([chiave, repo])).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')); q.make();
+  const q = qrcode(0, 'L'); q.addData(location.origin + location.pathname + '#apri=' + codice()); q.make();
   const n = q.getModuleCount(); let p = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) p += `M${x + 4} ${y + 4}h1v1h-1z`;
   const d = $('qr'); d.innerHTML = `<h2>Collega il telefono</h2><p>Inquadra il codice con la fotocamera del telefono e apri il link. L’app si apre già pronta.</p><svg viewBox="0 0 ${n + 8} ${n + 8}" role="img" aria-label="Codice QR" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n + 8}v${n + 8}H0z"/><path fill="#000" d="${p}"/></svg><p class="mu">Il codice contiene la tua chiave. Non fotografarlo e non condividerlo.</p><form method="dialog"><button class="b s">Chiudi</button></form>`; d.onclose = () => { d.innerHTML = ''; }; d.showModal();
 }
@@ -76,7 +86,7 @@ function ingresso(err) {
     try {
       m.textContent = 'Apro l’archivio…'; const T = await albero(); if (!BASE.every(f => T.has('dati/' + f))) throw Error('vuoto');
       await catalogo(T, (n, t) => { m.textContent = `Scarico i contenuti, ${n} di ${t}`; });
-      await tx('kv', 'readwrite', o => { o.put(chiave, 'chiave'); o.put(repo, 'repo'); }); $('ik').value = ''; navigator.storage?.persist?.().catch(() => {}); avvia(); sincronizza();
+      await tx('kv', 'readwrite', o => { o.put(chiave, 'chiave'); o.put(repo, 'repo'); }); $('ik').value = ''; navigator.storage?.persist?.().catch(() => {}); icona(); avvia(); sincronizza();
     } catch (x) { m.textContent = x.codice === 401 ? 'GitHub non riconosce questa chiave.' : x.codice === 404 || x.codice === 403 ? 'La chiave non apre questo archivio. Controlla il nome e i permessi.' : x.message === 'vuoto' || x.codice === 409 ? 'L’archivio non contiene ancora i dati.' : 'Non riesco a collegarmi a GitHub. Controlla la rete.'; }
     b.disabled = false;
   };
@@ -85,10 +95,10 @@ function ingresso(err) {
   try { [chiave, repo, mie, sporco] = await Promise.all(['chiave', 'repo', 'mie', 'sporco'].map(k => leggi('kv', k))); } catch { return ingresso('Questo browser non permette di conservare i dati. Prova fuori dalla navigazione privata.'); }
   mie ||= {}; sporco = !!sporco; 
   const AZ = { ora: sincronizza, altro, richiave: () => ingresso('Inserisci una chiave nuova. Gli esercizi non ancora inviati restano salvati.'), esci: b => { if (b.dataset.si) return esci(); b.dataset.si = 1; b.textContent = 'Conferma l’uscita'; setTimeout(() => { delete b.dataset.si; b.textContent = 'Esci'; }, 5000); } };
-  document.addEventListener('click', e => { const b = e.target.closest('[data-az]'); if (b) AZ[b.dataset.az](b); }); addEventListener('hashchange', () => { if (location.hash.startsWith('#apri=')) location.reload(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-az]'); if (b) AZ[b.dataset.az](b); }); addEventListener('hashchange', () => { if (location.hash.startsWith('#apri=')) location.reload(); else if (location.hash.startsWith('#icona=')) history.replaceState(null, '', location.pathname); });
   const l = daLink();
-  if (chiave && await leggi('file', 'dati/app.js')) { if (l && l.k !== chiave) { chiave = l.k; repo = l.r; await scrivi('kv', 'chiave', chiave); await scrivi('kv', 'repo', repo); } await avvia(); sincronizza(); }
-  else { ingresso(); if (l) { $('ik').value = l.k; $('ir').value = l.r; $('iform').requestSubmit(); } }
+  if (chiave && await leggi('file', 'dati/app.js')) { if (l && !l.icona && l.k !== chiave) { chiave = l.k; repo = l.r; await scrivi('kv', 'chiave', chiave); await scrivi('kv', 'repo', repo); } icona(); await avvia(); sincronizza(); }
+  else { let u = ''; try { if (sessionStorage.getItem('boccaccio-uscita')) u = 'Sei uscito. Se l’app è installata su questo dispositivo, disinstallala, perché la sua icona conserva la chiave.'; sessionStorage.removeItem('boccaccio-uscita'); } catch { /* memoria non disponibile */ } ingresso(u); if (l) { $('ik').value = l.k; $('ir').value = l.r; $('iform').requestSubmit(); } }
   const via = () => { if (document.visibilityState === 'hidden' && sporco && !document.body.classList.contains('chiuso')) sincronizza(); }; addEventListener('visibilitychange', via);
   const torna = () => { if (chiave && document.visibilityState === 'visible' && (sporco || Date.now() - ultimo > 6e4)) sincronizza(); };
   addEventListener('visibilitychange', torna); addEventListener('online', torna);

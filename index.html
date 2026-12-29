@@ -2,9 +2,9 @@
 <html lang="it"><head><meta charset="utf-8">
 <title>Boccaccio</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; manifest-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="description" content="App personale.">
-<meta name="theme-color" content="#14463a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone/icona-192.png"><link rel="apple-touch-icon" href="icone/icona-180.png">
+<meta name="theme-color" content="#14463a"><link rel="icon" href="icone/icona-192.png"><link rel="apple-touch-icon" href="icone/icona-180.png">
 <style>@font-face{font-family:Grenze;src:url(font/grenze.woff2);font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:"Grenze Gotisch";src:url(font/gotisch.woff2);font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:Rosario;src:url(font/rosario.woff2);font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:Rosario;src:url(font/rosario-b.woff2);font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:Literata;src:url(font/literata.woff2);font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:Literata;src:url(font/literata-i.woff2);font-weight:500;font-style:italic;font-display:swap}
 :root{color-scheme:light;--v:#14463a;--vs:#0c2f27;--fo:#eaf2e4;--ink:#13231d;--mu:#46594f;--li:#c4d6c0;--off:#c9d8c6;--A:#cf2b45;--F:#2a62bd;--I:#f3b71b}
 *{box-sizing:border-box;min-width:0;margin:0}html,body{height:100%}
@@ -83,7 +83,7 @@ select{font:inherit;font-weight:700;width:100%;min-height:50px;border:2.500px so
 <a href="#esercizi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500l3 3L8 19zM14 7l3 3"/></svg>Esercizi</a>
 </nav>
 <button type="button" id="torna" hidden></button>
-<section id="ingresso" hidden><h1>Apri l’app</h1><p>Testi, note e commenti stanno in uno spazio privato. La prima volta serve una chiave, che resta su questo dispositivo.</p>
+<section id="ingresso" hidden><h1>Apri l’app</h1><p>Testi, note e commenti stanno in uno spazio privato. La prima volta serve una chiave. Quando poi installi l’app, la chiave resta dentro la sua icona e non ti viene più chiesta.</p>
 <ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Boccaccio&amp;description=Apre+l%27app+su+Boccaccio&amp;target_name=danimagnolo&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Apri questa pagina di GitHub</a>, già compilata.</li><li>Sotto «Repository access» scegli «Only select repositories» e poi <b>boccaccio-dati</b>.</li><li>In fondo premi «Generate token» e copia la chiave.</li><li>Incollala qui.</li></ol>
 <form id="iform"><label>Chiave<input id="ik" type="password" required autocomplete="off" placeholder="github_pat_…"></label><button class="b s" id="ib">Apri</button><p id="imsg" role="status"></p><details><summary>Dove sono i contenuti</summary><div><label>Spazio privato<input id="ir" required autocomplete="off" autocapitalize="none" spellcheck="false" value="danimagnolo/boccaccio-dati"></label></div></details></form>
 <p class="mu">Se l’app è già aperta sul computer, da lì puoi collegare il telefono con «Collega il telefono», in fondo alla pagina delle novelle.</p></section>
