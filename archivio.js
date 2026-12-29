@@ -52,10 +52,10 @@ function avviso() { if ($('nuovo')) return; const d = document.createElement('di
 window.Avviso = avviso;
 
 async function salvaDoc(c, id, v) { (mie[c] ||= {})[id] = { v: v === null ? null : JSON.parse(JSON.stringify(v)), t: Date.now() }; sporco = true; await tx('kv', 'readwrite', o => { o.put(mie, 'mie'); o.put(true, 'sporco'); }); di('Salvato qui'); clearTimeout(tim); tim = setTimeout(sincronizza, 8000); }
-/* Esercizi svolti e spunte del ripasso, uguali su tutti i dispositivi */
-const PR = ['es', 'ri']; let prendiS = null;
+/* Esercizi svolti, spunte del ripasso e novelle nascoste, uguali su tutti i dispositivi */
+const PR = ['es', 'ri', 'na']; let prendiS = null;
 const riprendi = () => { const S = prendiS?.(); if (S) for (const c of PR) S[c] = Object.fromEntries(Object.entries(mie[c] || {}).filter(([, x]) => x.v !== null).map(([k, x]) => [k, x.v])); };
-function progressi() { const S = prendiS?.(); if (!S) return; for (const c of PR) for (const k of new Set([...Object.keys(S[c]), ...Object.keys(mie[c] || {})])) { const v = S[c][k] ?? null, o = mie[c]?.[k]?.v ?? null; if (JSON.stringify(v) !== JSON.stringify(o)) salvaDoc(c, k, v); } }
+function progressi() { const S = prendiS?.(); if (!S) return; for (const c of PR) for (const k of new Set([...Object.keys(S[c] ||= {}), ...Object.keys(mie[c] || {})])) { const v = S[c][k] ?? null, o = mie[c]?.[k]?.v ?? null; if (JSON.stringify(v) !== JSON.stringify(o)) salvaDoc(c, k, v); } }
 window.Archivio = { collega: f => { prendiS = f; riprendi(); }, progressi, stato: () => stato, async json(n) { const x = await leggi('file', 'dati/' + n); if (!x) throw Error(n); return JSON.parse(await x.blob.text()); } };
 
 /* Avvio */
