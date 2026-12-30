@@ -83,10 +83,10 @@ select{font:inherit;font-weight:700;width:100%;min-height:50px;border:2.500px so
 <a href="#esercizi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500l3 3L8 19zM14 7l3 3"/></svg>Esercizi</a>
 </nav>
 <button type="button" id="torna" hidden></button>
-<section id="ingresso" hidden><h1>Apri l’app</h1><p>Testi, note e commenti stanno in uno spazio privato. La prima volta serve una chiave. Quando poi installi l’app, la chiave resta dentro la sua icona e non ti viene più chiesta.</p>
-<ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Boccaccio&amp;description=Apre+l%27app+su+Boccaccio&amp;target_name=danimagnolo&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Apri questa pagina di GitHub</a>, già compilata.</li><li>Sotto «Repository access» scegli «Only select repositories» e poi <b>boccaccio-dati</b>.</li><li>In fondo premi «Generate token» e copia la chiave.</li><li>Incollala qui.</li></ol>
-<form id="iform"><label>Chiave<input id="ik" type="password" required autocomplete="off" placeholder="github_pat_…"></label><button class="b s" id="ib">Apri</button><p id="imsg" role="status"></p><details><summary>Dove sono i contenuti</summary><div><label>Spazio privato<input id="ir" required autocomplete="off" autocapitalize="none" spellcheck="false" value="danimagnolo/boccaccio-dati"></label></div></details></form>
-<p class="mu">Se l’app è già aperta sul computer, da lì puoi collegare il telefono con «Collega il telefono», in fondo alla pagina delle novelle.</p></section>
+<section id="ingresso" hidden><h1>Apri l’app</h1><p>La prima volta serve una chiave. Gli allievi la ricevono dal docente, con un codice da inquadrare o con un link, e l’app si apre da sola.</p>
+<form id="iform"><label>Chiave o link<input id="ik" type="password" required autocomplete="off" placeholder="Incolla qui"></label><button class="b s" id="ib">Apri</button><p id="imsg" role="status"></p></form>
+<p class="mu">Se hai già l’app su un altro dispositivo, da lì puoi collegare questo, in fondo alla pagina delle novelle.</p>
+<details><summary>Come creare la chiave del docente</summary><div><ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Boccaccio&amp;description=Apre+l%27app+su+Boccaccio&amp;target_name=danimagnolo&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Apri questa pagina di GitHub</a>, già compilata.</li><li>Sotto «Repository access» scegli «Only select repositories» e poi soltanto <b>boccaccio-dati</b>.</li><li>In fondo premi «Generate token» e copia la chiave.</li><li>Incollala qui sopra.</li></ol></div></details></section>
 </div>
 <dialog id="fo" aria-labelledby="fot"><form method="dialog"><h2 id="fot"></h2><button data-ch>Chiudi</button></form><div></div></dialog>
 <dialog id="qr" aria-label="Collega il telefono"></dialog>
