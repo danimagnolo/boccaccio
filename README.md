@@ -11,3 +11,7 @@ La schermata iniziale spiega come creare la chiave, una volta sola. Il telefono 
 Per togliere la chiave da un dispositivo si preme «Esci» e si disinstalla l'app.
 
 Alla scadenza della chiave se ne crea una nuova. Se perdi un dispositivo, elimina la chiave su GitHub, in Settings, Developer settings, Personal access tokens.
+
+## Testo ridotto
+
+Nella pagina del testo di Proemio e Introduzione l'interruttore «Testo ridotto» mostra soltanto i passi scelti per la classe. Il codice è in `ridotto.js`. I passi, i numeri di riga e il riassunto stanno negli archivi privati, in `dati/testi/inizio-ridotto.json`.
