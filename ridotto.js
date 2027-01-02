@@ -31,7 +31,7 @@ function prepara(nv, D) {
   const vede = i => i < 0 ? !!si[0] : i >= N ? !!si[N - 1] : !!si[i];
 
   nv.querySelectorAll('.nr').forEach(e => e.classList.add('lu'));
-  tasti.forEach(([b, i], k) => { const f = k + 1 < tasti.length ? tasti[k + 1][1] : N; if (!b.closest('.rub,.rub2')) { if (!si.subarray(i, f).includes(1)) b.classList.add('om'); else if (!si[i]) b.after(nuovo('span', 'mk', '\u2009')); } });
+  tasti.forEach(([b, i], k) => { const f = k + 1 < tasti.length ? tasti[k + 1][1] : N; if (!b.closest('.rub,.rub2')) { if (!si.subarray(i, f).includes(1)) b.classList.add('om'); else if (!si[i] || (i && !si[i - 1])) b.after(nuovo('span', 'mk', '\u2009')); } });
   const vivi = new Set(), ultimo = new Map(D.ria.map(([s, t]) => [pos[s] + D.seg[s][1] - 1, t])), riassunti = [];
   for (const [n, inizio] of nodi) {
     const F = document.createDocumentFragment(), blocco = n.parentElement.closest('.sq > *'); let i = inizio, buf = '', stato = true;
@@ -64,7 +64,7 @@ async function guarda() {
   nv.dataset.ridotto = prepara(nv, D) ? '1' : '0'; if (nv.dataset.ridotto === '0') { document.body.classList.remove('rid'); return; }
   const b = nuovo('button', ''); b.type = 'button'; b.dataset.ridotto = ''; b.setAttribute('aria-pressed', acceso); b.append(document.createElement('i'), 'Testo ridotto'); b.onclick = () => cambia(!acceso); tg.append(b);
   const nota = [...document.querySelectorAll('#tx > .mu')].find(p => /^I numeri di riga/.test(p.textContent));
-  if (nota) { nota.classList.add('rno'); nota.after(nuovo('p', nota.className.replace('rno', 'mk'), 'Si legge il testo ridotto, con i suoi numeri di riga. Il passo in corsivo riassume una parte omessa.')); }
+  if (nota) { nota.classList.add('rno'); const r = nuovo('p', nota.className.replace('rno', 'mk'), 'Si legge il testo ridotto, con i suoi numeri di riga. Il passo in corsivo riassume una parte omessa.'); r.style.cssText = nota.style.cssText; nota.after(r); }
   /* chi arriva da un collegamento a un passo omesso vede il testo intero */
   const m = /-testo-\D*(\d+)/.exec(location.hash), meta = m && ($('#nvl #sq' + m[1]) || $('#nvl #n' + m[1]));
   cambia(acceso && !meta?.closest('.om'), false);
